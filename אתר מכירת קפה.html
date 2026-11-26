@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גרגר · בית קלייה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{--a:#F0913A;--bg:#16100C;--tx:#F3E7D7;--mu:#BFA98F;--sf:#221913;--ln:#2E231B}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Heebo,sans-serif;overflow-x:hidden}
+a{color:var(--tx)}a:hover{color:var(--a)}
+button{font-family:inherit}
+.suez{font-family:'Suez One',serif;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
+@media (max-width:600px){.wrap{padding-left:18px;padding-right:18px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(calc(var(--r,0deg) + 5deg))}}
+@keyframes sh{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.72);opacity:.28}}
+@keyframes st{0%{transform:translateY(30px) scale(.8);opacity:0}25%{opacity:.8}100%{transform:translateY(-150px) scale(1.6);opacity:0}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes mq{to{transform:translateX(50%)}}@keyframes mq2{from{transform:translateX(50%)}}
+@keyframes pop{40%{transform:scale(1.35)}}
+@keyframes wig{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes wr{from{transform:translateY(115%) rotate(8deg);opacity:0}}
+@keyframes fx{to{transform:translateX(var(--dx))}}
+@keyframes fy{35%{transform:translateY(-140px) rotate(220deg)}to{transform:translateY(var(--dy)) rotate(560deg) scale(.35)}}
+@keyframes in{from{transform:translateX(-80px);opacity:0}}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+@keyframes fill{to{width:100%}}
+@keyframes cur{to{clip-path:inset(0 0 100% 0)}}
+@keyframes lq{from{transform:translateY(100%)}}
+@keyframes rad{from{transform:scale(0);opacity:0}}
+@keyframes zoom{from{transform:scale(.92) translateY(40px);opacity:0}}
+@keyframes steam{0%{transform:translate3d(0,40px,0) scale(.5,.6);opacity:0}30%{opacity:.85}100%{transform:translate3d(var(--sx,0px),-170px,0) scale(1.5,1.9);opacity:0}}
+@keyframes mote{0%,100%{transform:translate(0,0);opacity:0}20%,80%{opacity:var(--o)}50%{transform:translate(var(--mx),var(--my))}}
+
+.card{background:var(--sf);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:14px;position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .5s;transform-style:preserve-3d}
+.card.tilt{transition:transform .12s ease-out,box-shadow .5s;will-change:transform}
+.card:hover{box-shadow:0 40px 70px -28px rgba(0,0,0,.9)}
+.card .gl{opacity:0;transition:opacity .4s}.card:hover .gl{opacity:1}
+.qvh{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}.card:hover .qvh{opacity:1;transform:none}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}.btn:hover{transform:translateY(-2px) scale(1.04)}.btn:active{transform:scale(.96)}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px Heebo,sans-serif;cursor:pointer;background:transparent;color:var(--tx);border:1.5px solid #4A3A2E}
+.pill.on{background:var(--a);color:var(--bg);border-color:var(--a)}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid #4A3A2E;background:transparent;color:var(--tx);font-size:20px;cursor:pointer}
+.stg{opacity:.3;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}.stg.on{opacity:1;transform:translateX(-10px)}
+.rv [data-reveal]{opacity:0;transform:translate3d(0,30px,0);transition:opacity .8s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv [data-reveal].in{opacity:1;transform:none}
+.step{text-align:right;display:block;width:100%;color:var(--tx);cursor:pointer;border-radius:24px;padding:22px 24px;background:transparent;border:1.5px solid var(--ln);transition:background .5s,border-color .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.step.on{background:#2A1F17;border-color:var(--a);transform:translateX(-10px)}
+.step .num{width:46px;height:46px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Suez One',serif;font-size:22px;background:#2A1F17;transition:background .5s}
+.step.on .num{background:var(--a);color:var(--bg)}
+.step .body{display:block;color:#D9C6AE;line-height:1.65;font-size:16px;overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .5s,margin .5s}
+.step.on .body{max-height:140px;opacity:1;margin-top:12px}
+.step .bar{display:block;height:100%;width:0;background:var(--a)}
+.step.on .bar{animation:fill 3.6s linear forwards}
+.freq{flex:1;min-height:46px;border-radius:999px;border:0;cursor:pointer;font:700 15px Heebo,sans-serif;background:transparent;color:var(--bg);transition:background .3s,color .3s}
+.freq.on{background:var(--bg);color:var(--tx)}
+#roast-range{width:100%;height:44px;margin:4px 0 0;accent-color:var(--a);cursor:grab;direction:ltr;transform:scaleX(-1)}
+.steam{position:absolute;bottom:0;width:70px;height:140px;margin-left:-35px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(243,231,215,.36),rgba(243,231,215,0) 70%);opacity:0;animation:steam 5s ease-out infinite;will-change:transform,opacity;pointer-events:none}
+.layer{will-change:transform;backface-visibility:hidden}
+.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.06;background-repeat:repeat;will-change:transform}
+@media (hover:none),(pointer:coarse){#cursor{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#loader{display:none}}
+</style>
+</head>
+<body>
+<div id="root" style="position:relative;min-height:100vh;overflow-x:hidden">
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<radialGradient id="gBean" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#A06A44"/><stop offset=".5" stop-color="#5E3520"/><stop offset="1" stop-color="#23120A"/></radialGradient>
+<radialGradient id="gCof" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#B98352"/><stop offset=".4" stop-color="#83502B"/><stop offset=".82" stop-color="#43230F"/><stop offset="1" stop-color="#1F1008"/></radialGradient>
+<radialGradient id="gCup" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#FFF9F0"/><stop offset=".68" stop-color="#E9DAC4"/><stop offset="1" stop-color="#B9A385"/></radialGradient>
+<radialGradient id="gShade" cx="34%" cy="26%" r="86%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="carafe"><path d="M142 286H258L260 304C304 334 306 440 252 462H148C94 440 96 334 140 304Z"/></clipPath>
+<clipPath id="glass"><path d="M24 24H96L89 126Q88 132 82 132H38Q32 132 31 126Z"/></clipPath>
+</defs>
+</svg>
+
+<!-- מסך פתיחה -->
+<div id="loader" aria-hidden="true" style="position:fixed;inset:0;z-index:100;background:#120D0A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:cur 1s cubic-bezier(.75,0,.2,1) 1.85s forwards">
+<svg viewBox="0 0 120 150" width="150" height="188" style="overflow:visible">
+<g fill="none" stroke-linecap="round" opacity=".7"><path d="M50 18c-8-14 8-22 0-36" stroke="rgba(243,231,215,.45)" stroke-width="8" style="animation:st 2.4s ease-out .9s infinite"/><path d="M70 18c-8-14 8-22 0-36" stroke="rgba(243,231,215,.4)" stroke-width="10" style="animation:st 2.4s ease-out 1.5s infinite"/></g>
+<g clip-path="url(#glass)"><g style="animation:lq 1.6s cubic-bezier(.3,.7,.3,1) .1s both;transform-box:fill-box"><rect x="0" y="44" width="120" height="100" fill="#3B1F0F"/><rect x="0" y="38" width="120" height="10" fill="#C88F55"/><rect x="0" y="46" width="120" height="4" fill="#8A5530"/></g></g>
+<path d="M24 24H96L89 126Q88 132 82 132H38Q32 132 31 126Z" fill="rgba(243,231,215,.06)" stroke="#F3E7D7" stroke-width="3" stroke-linejoin="round"/>
+<path d="M34 40L39 118" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="60" cy="140" rx="42" ry="5" fill="#000" opacity=".6" filter="url(#soft)"/>
+</svg>
+<div class="suez" style="font-size:44px;animation:wr .9s cubic-bezier(.2,.8,.2,1) .2s both">גרגר</div>
+<div style="color:var(--mu);font-size:15px;animation:wr .9s cubic-bezier(.2,.8,.2,1) .4s both">מחממים את המכונה…</div>
+</div>
+
+<!-- תפריט עליון -->
+<header style="position:sticky;top:0;z-index:30;background:rgba(22,16,12,.94);border-bottom:1px solid var(--ln)">
+<nav class="wrap" style="padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:24px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+<svg width="30" height="38" viewBox="0 0 40 52" aria-hidden="true" style="animation:fl 6s ease-in-out infinite;--r:-14deg"><ellipse cx="20" cy="26" rx="18" ry="24" fill="#F0913A"/><path d="M20 4C12 18 28 32 20 48" stroke="#16100C" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+<span class="suez" style="font-size:28px">גרגר</span>
+</a>
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin-inline-start:auto;font-weight:500">
+<a href="#shop" style="text-decoration:none">פולים</a>
+<a href="#roast" style="text-decoration:none">קלייה</a>
+<a href="#how" style="text-decoration:none">איך זה עובד</a>
+<a href="#sub" style="text-decoration:none">מנוי</a>
+</div>
+<button id="cart-btn" class="btn" data-act="open-cart" aria-label="פתיחת הסל" style="min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--tx);background:transparent;color:var(--tx);font:700 15px Heebo,sans-serif;cursor:pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+סל
+<span id="cart-count" style="min-width:24px;height:24px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:var(--a);color:var(--bg)">0</span>
+</button>
+</nav>
+</header>
+
+<!-- פתיחה -->
+<section data-sec id="top" class="wrap" style="padding-top:56px;padding-bottom:110px;display:flex;flex-wrap:wrap;align-items:center;gap:40px">
+<div style="flex:1 1 460px;min-width:0;position:relative;z-index:2">
+<p style="margin:0 0 22px;display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border-radius:999px;background:#2A1F17;color:#E5D3BC;font-size:15px;font-weight:500;animation:wr .9s cubic-bezier(.2,.8,.2,1) both"><span style="width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px rgba(240,145,58,.18);animation:pop 1.6s infinite"></span>הקלייה הבאה: יום שני בבוקר</p>
+<h1 id="words" class="suez" style="font-size:clamp(50px,7.2vw,106px);line-height:1;margin:0;letter-spacing:-1px"></h1>
+<p style="font-size:20px;line-height:1.65;color:#D9C6AE;max-width:30em;margin:26px 0 36px;animation:wr 1s cubic-bezier(.2,.8,.2,1) .7s both">פולים מחוות קטנות, נקלים אצלנו במנות קטנות ונשלחים אליכם כשהארומה עוד בשיא שלה. בלי מדפים, בלי מחסנים.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;animation:wr 1s cubic-bezier(.2,.8,.2,1) .85s both">
+<a data-mag href="#shop" style="min-height:54px;display:inline-flex;align-items:center;padding:0 32px;border-radius:999px;background:var(--a);color:var(--bg);font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 14px 30px -12px rgba(240,145,58,.6)">לבחור פולים</a>
+<a data-mag href="#sub" style="min-height:54px;display:inline-flex;align-items:center;padding:0 32px;border-radius:999px;border:1.5px solid #5A4636;font-weight:700;font-size:17px;text-decoration:none">מנוי שלא נגמר</a>
+</div>
+<p style="margin:28px 0 0;color:#9E8A73;font-size:14px">נסו להעביר את העכבר בין הפולים</p>
+</div>
+
+<div id="hero-stage" style="flex:1 1 460px;min-width:0;height:600px;position:relative">
+<div aria-hidden="true" style="position:absolute;top:-160px;left:6%;width:80%;height:820px;background:linear-gradient(195deg,rgba(255,196,130,.22),rgba(255,196,130,0) 72%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none;opacity:.8"></div>
+<div id="motes" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"></div>
+<div id="hero-beans" style="position:absolute;inset:0"></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+<div id="cup" class="layer" style="position:relative;width:390px;height:390px;max-width:86%;transform-style:preserve-3d;will-change:transform">
+<svg class="smil" viewBox="0 0 240 240" width="100%" height="100%" role="img" aria-label="כוס קפה עם ציור בקצף, מלמעלה" style="overflow:visible">
+<ellipse cx="132" cy="136" rx="112" ry="108" fill="#000" opacity=".55" filter="url(#soft)"/>
+<circle cx="120" cy="120" r="110" fill="url(#gCup)"/>
+<circle cx="120" cy="120" r="94" fill="none" stroke="rgba(80,50,20,.10)" stroke-width="7"/>
+<rect x="190" y="104" width="44" height="30" rx="15" fill="url(#gCup)"/>
+<rect x="198" y="112" width="26" height="14" rx="7" fill="#CDB89C"/>
+<circle cx="126" cy="126" r="80" fill="#000" opacity=".25" filter="url(#soft)"/>
+<circle cx="120" cy="120" r="78" fill="url(#gCup)"/>
+<circle cx="120" cy="120" r="68" fill="#F5ECDF"/>
+<circle cx="120" cy="120" r="66" fill="none" stroke="rgba(60,30,10,.16)" stroke-width="5"/>
+<circle cx="120" cy="120" r="60" fill="url(#gCof)"/>
+<circle cx="120" cy="120" r="58" fill="none" stroke="#D9AE7E" stroke-width="3" opacity=".55"/>
+<circle cx="120" cy="120" r="12" fill="none" stroke="#E7C69C" stroke-width="1.5" opacity="0"><animate attributeName="r" values="12;56" dur="4.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0" dur="4.5s" repeatCount="indefinite"/></circle>
+<circle cx="120" cy="120" r="12" fill="none" stroke="#E7C69C" stroke-width="1.5" opacity="0"><animate attributeName="r" values="12;56" dur="4.5s" begin="2.25s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0" dur="4.5s" begin="2.25s" repeatCount="indefinite"/></circle>
+<g><animateTransform attributeName="transform" type="rotate" from="0 120 120" to="360 120 120" dur="90s" repeatCount="indefinite"/>
+<path d="M120 86c-17-13-38 0-27 19 7 13 27 20 27 31 0-11 20-18 27-31 11-19-10-32-27-19z" fill="#F2DFC3"/>
+<path d="M120 96c-9-6-19 0-14 9 4 6 14 10 14 15 0-5 10-9 14-15 5-9-5-15-14-9z" fill="#C99566" opacity=".55"/>
+<ellipse cx="120" cy="146" rx="22" ry="9" fill="#F2DFC3"/>
+<ellipse cx="120" cy="161" rx="14" ry="6" fill="#F2DFC3"/>
+<path d="M120 98v72" stroke="#A86F43" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+</g>
+<ellipse cx="98" cy="94" rx="16" ry="6" fill="#fff" opacity=".16" transform="rotate(-35 98 94)"/>
+<path d="M58 96a66 66 0 0 1 44-44" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M24 92a100 100 0 0 1 52-62" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+</svg>
+<div aria-hidden="true" style="position:absolute;left:50%;top:-150px;width:220px;height:280px;margin-left:-110px;pointer-events:none">
+<span class="steam" style="left:38%;--sx:-24px;animation-delay:0s"></span>
+<span class="steam" style="left:52%;--sx:18px;width:90px;margin-left:-45px;animation-delay:1.3s"></span>
+<span class="steam" style="left:62%;--sx:-10px;animation-delay:2.6s"></span>
+<span class="steam" style="left:46%;--sx:28px;width:100px;margin-left:-50px;animation-delay:3.8s"></span>
+</div>
+</div>
+</div>
+<svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true" style="position:absolute;bottom:20px;right:0;animation:sp 24s linear infinite;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5))">
+<defs><path id="ring" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
+<circle cx="100" cy="100" r="96" fill="#F0913A"/>
+<text font-family="Heebo" font-weight="800" font-size="21" fill="#16100C" letter-spacing="3"><textPath href="#ring">קלוי טרי · נשלח השבוע · קלוי טרי · נשלח השבוע ·</textPath></text>
+<ellipse cx="100" cy="100" rx="20" ry="27" fill="#16100C"/>
+</svg>
+<div style="position:absolute;top:20px;left:0;background:var(--tx);color:var(--bg);border-radius:18px;padding:14px 18px;box-shadow:0 24px 44px -16px rgba(0,0,0,.8);animation:fl 5.5s ease-in-out -2s infinite;--r:-4deg">
+<div style="font-size:12px;font-weight:700;color:#6B4A33">על הבר השבוע</div>
+<div class="suez" style="font-size:20px">ירגה צ׳פה</div>
+<div style="font-size:14px">יסמין · לימון · תה שחור</div>
+</div>
+</div>
+</section>
+
+<!-- פסים נעים -->
+<div id="skew" data-sec aria-hidden="true" style="position:relative;height:190px;margin:0 -60px;will-change:transform">
+<div style="position:absolute;top:50px;left:0;right:0;background:#2A1F17;transform:rotate(2deg);padding:16px 0;overflow:hidden">
+<div id="marquee2" class="suez layer" style="display:flex;width:max-content;gap:36px;animation:mq2 40s linear infinite;font-size:26px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px #8C7560"></div>
+</div>
+<div style="position:absolute;top:56px;left:0;right:0;background:var(--a);color:var(--bg);transform:rotate(-2.2deg);padding:18px 0;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)">
+<div id="marquee" class="suez layer" style="display:flex;width:max-content;gap:40px;animation:mq 30s linear infinite;font-size:30px;white-space:nowrap"></div>
+</div>
+</div>
+
+<!-- חנות -->
+<section data-sec id="shop" class="wrap" style="padding-top:70px;padding-bottom:80px;position:relative">
+<div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px;margin-bottom:40px">
+<div style="flex:1 1 320px">
+<p style="margin:0 0 8px;color:var(--a);font-weight:700">החנות</p>
+<h2 class="suez" style="font-size:clamp(38px,5vw,66px);margin:0;line-height:1">הפולים של השבוע</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div id="filters" role="group" aria-label="סינון לפי מקור" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+<div role="group" aria-label="סוג טחינה" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<span style="color:var(--mu);font-size:14px;margin-inline-end:4px">טחינה:</span>
+<span id="grinds" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+</div>
+</div>
+</div>
+<div id="grid" data-reveal style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px;perspective:1200px"></div>
+</section>
+
+<!-- מסע הקלייה -->
+<section data-sec id="roast" style="position:relative;padding:60px 0 40px">
+<div class="wrap" style="min-height:620px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 380px;min-width:0">
+<p style="margin:0 0 8px;color:var(--a);font-weight:700">מסע הקלייה · גררו את הפס כדי לקלות בעצמכם</p>
+<h2 class="suez" style="font-size:clamp(36px,4.6vw,60px);margin:0 0 18px;line-height:1.02">מה קורה לפול<br>בתוף הקלייה</h2>
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:24px"><span id="temp" class="suez" style="font-size:84px;line-height:1;color:var(--a);font-variant-numeric:tabular-nums">20°</span><span style="color:var(--mu)">חום הפול, בערך</span></div>
+<div id="stages" style="display:flex;flex-direction:column;gap:14px"></div>
+<label for="roast-range" style="display:block;margin-top:24px;color:var(--mu);font-size:14px">מירוק לכהה</label>
+<input id="roast-range" type="range" min="0" max="100" step="0.1" value="0">
+</div>
+<div style="flex:1 1 380px;min-width:0;height:560px;position:relative;display:flex;align-items:center;justify-content:center">
+<div id="heat" style="position:absolute;width:480px;height:480px;max-width:100%;border-radius:50%;background:radial-gradient(circle,rgba(240,110,30,.5),rgba(240,110,30,0) 64%);opacity:0;will-change:opacity"></div>
+<div style="position:absolute;bottom:40px;width:220px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(12px)"></div>
+<div id="rsmoke" aria-hidden="true" style="position:absolute;top:0;left:50%;width:220px;height:220px;margin-left:-110px;opacity:0;pointer-events:none">
+<span class="steam" style="left:40%;--sx:-20px;width:90px;height:160px;margin-left:-45px;animation-duration:3.2s;background:radial-gradient(ellipse at center,rgba(220,210,200,.4),rgba(220,210,200,0) 70%)"></span>
+<span class="steam" style="left:60%;--sx:16px;width:110px;height:180px;margin-left:-55px;animation-duration:3.2s;animation-delay:1.1s;background:radial-gradient(ellipse at center,rgba(220,210,200,.36),rgba(220,210,200,0) 70%)"></span>
+<span class="steam" style="left:50%;--sx:-8px;width:80px;height:150px;margin-left:-40px;animation-duration:3.2s;animation-delay:2.2s;background:radial-gradient(ellipse at center,rgba(220,210,200,.34),rgba(220,210,200,0) 70%)"></span>
+</div>
+<svg id="rbean" class="layer" viewBox="0 0 200 260" width="290" height="377" role="img" aria-label="פול קפה שמשנה צבע לאורך הקלייה" style="position:relative;overflow:visible;--bean:#8FA35B;--crack:120;--smoke:0;--oil:0;will-change:transform">
+
+<ellipse cx="100" cy="130" rx="86" ry="116" style="fill:var(--bean)"/>
+<ellipse cx="100" cy="130" rx="86" ry="116" fill="url(#gShade)"/>
+<path d="M100 18C58 82 142 172 100 242" stroke="rgba(15,8,4,.75)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M110 22C72 86 152 172 110 236" stroke="rgba(255,230,200,.18)" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#F6E6CF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="120" style="stroke-dashoffset:var(--crack);opacity:.8">
+<path d="M36 92l20 10-6 14 22 8"/><path d="M156 158l-18 6 4 14-20 10"/><path d="M58 196l16-4 6 14 14-2"/>
+</g>
+<ellipse cx="66" cy="78" rx="18" ry="34" fill="#fff" transform="rotate(20 66 78)" style="opacity:var(--oil)"/>
+<ellipse cx="138" cy="186" rx="8" ry="16" fill="#fff" transform="rotate(20 138 186)" style="opacity:var(--oil)"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- איך זה עובד -->
+<section data-sec id="how" class="wrap" style="padding-top:80px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div data-reveal style="flex:1 1 420px;min-width:0;background:radial-gradient(circle at 50% 70%,#2E2219,#1C1510 70%);border-radius:40px;padding:24px;position:relative;overflow:hidden">
+<svg class="smil" viewBox="0 0 400 480" width="100%" role="img" aria-label="איור מונפש של חליטת קפה בפילטר: מים נשפכים, קפה מטפטף ומתמלא בקנקן">
+<ellipse cx="200" cy="468" rx="130" ry="12" fill="#000" opacity=".5" filter="url(#soft)"/>
+<path d="M-30 6H96a22 22 0 0 1 22 22v42H-30Z" fill="#2B2622"/>
+<path d="M-30 14H90" stroke="#4A423B" stroke-width="3"/>
+<path d="M116 54C150 54 152 22 176 24C186 25 191 32 193 42" stroke="#2B2622" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M118 50C146 50 150 22 174 22" stroke="#5A514A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M194 46C197 84 199 118 200 166" stroke="#A9774E" stroke-width="7" fill="none" opacity=".25" stroke-linecap="round"/>
+<path d="M194 46C197 84 199 118 200 166" stroke="#C99A6E" stroke-width="3.2" fill="none" stroke-dasharray="12 5" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="0;-34" dur=".38s" repeatCount="indefinite"/></path>
+<rect x="108" y="152" width="184" height="13" rx="6.5" fill="#F7EEE2"/>
+<path d="M118 164H282L232 266H168Z" fill="url(#gCup)"/>
+<path d="M150 170L184 262M175 170L193 262M225 170L207 262M250 170L216 262" stroke="rgba(90,60,30,.18)" stroke-width="2"/>
+<ellipse cx="200" cy="174" rx="72" ry="9" fill="#4A2814"/>
+<ellipse cx="200" cy="172" rx="60" ry="6" fill="#6B3D1F"/>
+<circle cx="186" cy="172" r="2" fill="#C99A6E"><animate attributeName="r" values="0;3;0" dur="1.6s" repeatCount="indefinite"/></circle>
+<circle cx="214" cy="173" r="2" fill="#C99A6E"><animate attributeName="r" values="0;2.5;0" dur="1.3s" begin=".5s" repeatCount="indefinite"/></circle>
+<circle cx="200" cy="170" r="2" fill="#C99A6E"><animate attributeName="r" values="0;3.5;0" dur="1.9s" begin=".9s" repeatCount="indefinite"/></circle>
+<rect x="152" y="264" width="96" height="12" rx="4" fill="#E2D1B9"/>
+<circle cx="200" cy="280" r="4" fill="#6B3A1E"><animate attributeName="cy" values="280;360" dur="1s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 1 1"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.8;1" dur="1s" repeatCount="indefinite"/></circle>
+<circle cx="200" cy="280" r="3.4" fill="#6B3A1E"><animate attributeName="cy" values="280;360" dur="1s" begin=".33s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 1 1"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.8;1" dur="1s" begin=".33s" repeatCount="indefinite"/></circle>
+<circle cx="200" cy="280" r="3.8" fill="#6B3A1E"><animate attributeName="cy" values="280;360" dur="1s" begin=".66s" repeatCount="indefinite" calcMode="spline" keySplines=".5 0 1 1"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.8;1" dur="1s" begin=".66s" repeatCount="indefinite"/></circle>
+<g clip-path="url(#carafe)">
+<g><animateTransform attributeName="transform" type="translate" values="0 110;0 6;0 6;0 110" keyTimes="0;.8;.93;1" dur="9s" repeatCount="indefinite"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;-80 0" dur="2.4s" repeatCount="indefinite"/>
+<path d="M60 350q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V490H60Z" fill="#4E2812"/>
+<path d="M60 350q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" stroke="#A86F43" stroke-width="2.5" fill="none" opacity=".8"/>
+</g>
+</g>
+</g>
+<path d="M142 286H258L260 304C304 334 306 440 252 462H148C94 440 96 334 140 304Z" fill="rgba(243,231,215,.05)" stroke="rgba(243,231,215,.6)" stroke-width="3"/>
+<path d="M126 330C112 360 112 410 132 438" stroke="rgba(255,255,255,.35)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M286 330C318 336 320 396 290 410" stroke="rgba(243,231,215,.55)" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+<div style="flex:1 1 400px;min-width:0">
+<h2 data-reveal class="suez" style="font-size:clamp(38px,5vw,64px);margin:0 0 40px;line-height:1.02">מהחווה לכוס,<br><span style="color:var(--a)">בשבוע אחד.</span></h2>
+<div id="steps" style="display:flex;flex-direction:column;gap:14px"></div>
+</div>
+</section>
+
+<!-- מנוי -->
+<section data-sec id="sub" class="wrap" style="padding-bottom:120px">
+<div data-reveal style="background:var(--a);color:var(--bg);border-radius:40px;padding:clamp(32px,6vw,72px);display:flex;flex-wrap:wrap;gap:40px;align-items:center;position:relative;overflow:hidden">
+<svg viewBox="0 0 40 52" width="240" height="312" aria-hidden="true" style="position:absolute;left:-50px;bottom:-80px;opacity:.16;animation:fl 9s ease-in-out infinite;--r:24deg"><ellipse cx="20" cy="26" rx="18" ry="24" fill="#16100C"/><path d="M20 4C12 18 28 32 20 48" stroke="#F0913A" stroke-width="3" fill="none"/></svg>
+<svg viewBox="0 0 40 52" width="120" height="156" aria-hidden="true" style="position:absolute;right:38%;top:-50px;opacity:.12;animation:fl 7s ease-in-out -3s infinite;--r:-30deg"><ellipse cx="20" cy="26" rx="18" ry="24" fill="#16100C"/></svg>
+<div style="flex:1 1 380px;position:relative">
+<h2 class="suez" style="font-size:clamp(36px,4.6vw,58px);margin:0;line-height:1.02">לא לגמור את הקפה.<br>אף פעם.</h2>
+<p style="font-size:18px;line-height:1.6;margin:18px 0 0;max-width:28em;font-weight:500">בוחרים קצב, ואנחנו שולחים שקית טרייה מהקלייה האחרונה. אפשר לדלג, להחליף או לעצור מתי שרוצים.</p>
+</div>
+<div style="flex:1 1 360px;position:relative;display:flex;flex-direction:column;gap:16px">
+<div id="freqs" role="group" aria-label="תדירות משלוח" style="display:flex;gap:6px;background:rgba(22,16,12,.12);padding:6px;border-radius:999px"></div>
+<p id="sub-done" hidden style="margin:0;background:var(--bg);color:var(--tx);border-radius:24px;padding:22px;font-size:18px;font-weight:700;animation:wr .6s both">רשמנו אתכם. השקית הראשונה יוצאת אחרי הקלייה הקרובה.</p>
+<form id="sub-form" style="display:flex;flex-wrap:wrap;gap:10px">
+<label for="mail" class="sr">כתובת מייל</label>
+<input id="mail" type="email" required placeholder="המייל שלכם" style="flex:1 1 200px;min-height:54px;border-radius:999px;border:0;padding:0 22px;font:500 17px Heebo,sans-serif;background:var(--tx);color:var(--bg)">
+<button class="btn" type="submit" style="min-height:54px;padding:0 28px;border-radius:999px;border:0;background:var(--bg);color:var(--tx);font:800 17px Heebo,sans-serif;cursor:pointer">להירשם</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer style="border-top:1px solid var(--ln)">
+<div class="wrap" style="padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;color:var(--mu);font-size:15px">
+<div><div class="suez" style="font-size:34px;color:var(--tx)">גרגר</div><div>בית קלייה קטן · [הכתובת שלכם]</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="color:var(--tx);font-weight:700">שעות</span><span>[ימים ושעות פתיחה]</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="color:var(--tx);font-weight:700">דברו איתנו</span><span>[טלפון] · [מייל]</span></div>
+</div>
+</footer>
+
+<div id="flies"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- סל -->
+<div id="cart" hidden style="position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end">
+<button aria-label="סגירת הסל" data-act="close-cart" style="position:absolute;inset:0;border:0;background:rgba(10,7,5,.78);cursor:pointer"></button>
+<aside aria-label="הסל שלך" style="position:relative;width:min(430px,100%);height:100%;background:#1E1611;padding:28px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;animation:in .55s cubic-bezier(.2,.8,.2,1);box-shadow:30px 0 80px rgba(0,0,0,.6)">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 class="suez" style="font-size:34px;margin:0">הסל שלך</h2>
+<button data-act="close-cart" aria-label="סגירה" class="round"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<div style="background:#2A1F17;border-radius:18px;padding:16px">
+<div id="ship-msg" style="font-size:15px;margin-bottom:10px"></div>
+<div style="height:8px;background:#3E3027;border-radius:99px;overflow:hidden"><div id="ship-bar" style="height:100%;width:0;border-radius:99px;background:var(--a);transition:width .6s cubic-bezier(.2,.8,.2,1)"></div></div>
+</div>
+<div id="cart-lines" style="display:flex;flex-direction:column;gap:16px"></div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;font-size:20px;font-weight:800"><span>סה״כ</span><span id="cart-total">₪0</span></div>
+<button class="btn" style="min-height:56px;border-radius:999px;border:0;background:var(--a);color:var(--bg);font:800 18px Heebo,sans-serif;cursor:pointer">לתשלום</button>
+</aside>
+</div>
+
+<!-- מבט מקרוב -->
+<div id="qv" hidden style="position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:20px">
+<button aria-label="סגירת החלון" data-act="qv-close" style="position:absolute;inset:0;border:0;background:rgba(10,7,5,.85);cursor:pointer"></button>
+<div id="qv-box" role="dialog" aria-modal="true" style="position:relative;width:min(1000px,100%);max-height:100%;overflow-y:auto;background:#1E1611;border-radius:36px;display:flex;flex-wrap:wrap;animation:zoom .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 60px 120px -30px rgba(0,0,0,.9)"></div>
+</div>
+
+<span id="cursor" aria-hidden="true" style="position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(243,231,215,.75);pointer-events:none;z-index:80;transform:translate3d(-200px,-200px,0);will-change:transform;transition:background-color .25s"></span>
+<div id="grain" aria-hidden="true"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- נתונים ----------
+  const P = [
+    { id: 'yirga', name: 'ירגה צ׳פה', origin: 'אתיופיה', notes: 'יסמין · לימון · תה שחור', roast: 1, price: 68, bag: '#E9822F' },
+    { id: 'huila', name: 'הואילה', origin: 'קולומביה', notes: 'קרמל · תפוח אדום · קקאו', roast: 2, price: 62, bag: '#C9A27E' },
+    { id: 'cerrado', name: 'סרדו', origin: 'ברזיל', notes: 'אגוזי לוז · שוקולד חלב', roast: 3, price: 56, bag: '#8C5A3C' },
+    { id: 'guji', name: 'גוג׳י נטורל', origin: 'אתיופיה', notes: 'אוכמניות · יין אדום · ריבה', roast: 1, price: 74, bag: '#B5485D' },
+    { id: 'house', name: 'תערובת הבית', origin: 'תערובות', notes: 'שוקולד מריר · דבש · אגוזים', roast: 3, price: 58, bag: '#3F6B52' },
+    { id: 'night', name: 'משמרת לילה', origin: 'תערובות', notes: 'מולסה · קקאו · עשן עדין', roast: 4, price: 60, bag: '#2E4A7A' }
+  ];
+  // x%, y%, גודל, סיבוב, עומק (0 רחוק … 1 קרוב)
+  const BEANS = [[4,6,54,-20,.9],[80,2,36,30,.55],[88,40,66,-10,1],[0,60,42,50,.65],[16,86,30,10,.4],[64,84,50,-35,.85],[46,-2,24,70,.3],[93,76,26,15,.35],[28,26,20,-60,.22],[58,12,18,40,.18],[8,34,22,0,.28],[74,58,20,80,.24],[36,90,38,-15,.6],[98,16,30,120,.45]];
+  const WORDS = ['קפה', 'שעוד', 'זוכר', 'מאיפה', 'הוא', 'בא.'];
+  const PROF = { yirga: [5,3,2,5,1], huila: [3,4,3,3,2], cerrado: [2,4,4,1,3], guji: [4,4,3,5,1], house: [2,4,4,2,3], night: [1,3,5,1,4] };
+  const AXES = ['חמיצות', 'מתיקות', 'גוף', 'פירותיות', 'מרירות'];
+  const SIZES = [['250 גרם', 1], ['1 ק״ג', 3.6]];
+  const RC = ['#8FA35B', '#D2B25A', '#A8703C', '#6A3D20', '#2F1A0E'];
+  const RST = [
+    { at: 0, t: 'פול ירוק', d: 'קשה ולח, עם ריח של דשא ואפונה.' },
+    { at: 0.22, t: 'ייבוש והצהבה', d: 'המים מתאדים, הצבע מצהיב, ריח של לחם טרי.' },
+    { at: 0.48, t: 'סדק ראשון', d: 'הפול מתנפח ונסדק בקול. מכאן זה כבר קפה.' },
+    { at: 0.7, t: 'קלייה בהירה–בינונית', d: 'פירות, מתיקות וחומציות באיזון. כאן אנחנו עוצרים לרוב.' },
+    { at: 0.9, t: 'קלייה כהה', d: 'שמנים עולים לפני השטח, גוף מלא ומרירות של שוקולד.' }
+  ];
+  const STEPS = [
+    { t: 'בוחרים פולים', d: 'מסננים לפי מקור או טעם, ובוחרים איך לטחון: פולים שלמים, אספרסו, פילטר או פרנץ׳ פרס.' },
+    { t: 'קולים ביום שני', d: 'כל ההזמנות של השבוע נקלות יחד, במנות קטנות, כדי שהשקית שלכם תצא מהקלייה הכי טרייה.' },
+    { t: 'נשלח עד רביעי', d: 'אורזים בשקית עם שסתום ושולחים. נותנים לפולים כמה ימים לנוח, ומתחילים לחלוט.' }
+  ];
+  const FILTERS = ['הכל', 'אתיופיה', 'קולומביה', 'ברזיל', 'תערובות'];
+  const GRINDS = ['פולים', 'אספרסו', 'פילטר', 'פרנץ׳ פרס'];
+  const FREQS = ['כל שבועיים', 'כל חודש', 'כל חודשיים'];
+  const SHIP = 200;
+
+  // ---------- עזרים ----------
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mixHex(a, b, t) {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const ch = (sh) => Math.round(((pa >> sh) & 255) * (1 - t) + ((pb >> sh) & 255) * t);
+    return 'rgb(' + ch(16) + ',' + ch(8) + ',' + ch(0) + ')';
+  }
+  const rpt = (v, i) => { const a = (i * 72 - 90) * Math.PI / 180; return [130 + Math.cos(a) * 92 * v, 130 + Math.sin(a) * 92 * v]; };
+  const sizeMult = (size) => { const s = SIZES.find((z) => z[0] === size); return s ? s[1] : 1; };
+  const priceOf = (p, size) => Math.round(p.price * sizeMult(size));
+  const replay = (el, anim) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = anim; };
+  const beanSvg = (extra) => '<svg viewBox="0 0 40 52" width="100%" height="100%" aria-hidden="true"' + (extra || '') + '><ellipse cx="20" cy="26" rx="18" ry="24" fill="url(#gBean)"/><path d="M20 4C12 18 28 32 20 48" stroke="#1A0D06" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M23 6C16 19 31 32 23 46" stroke="rgba(255,214,170,.22)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
+
+  // ---------- מצב ----------
+  const S = { filter: 'הכל', grind: 'פולים', cart: {}, freq: 'כל חודש', step: 0, qv: null, qvSize: '250 גרם', qvQty: 1, flash: '' };
+
+  // ---------- חלקים קבועים ----------
+  $('words').innerHTML = WORDS.map((t, i) =>
+    '<span style="display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top;margin-inline-end:.22em"><span style="display:inline-block;animation:wr 1s cubic-bezier(.2,.8,.2,1) ' + (0.1 + i * 0.09) + 's both;' + (i === 2 ? 'color:var(--a)' : '') + '">' + t + '</span></span>').join('');
+
+  $('hero-beans').innerHTML = BEANS.map(([x, y, w, r, depth]) => {
+    const look = depth < 0.3 ? 'blur(2.2px) brightness(.6)' : depth < 0.5 ? 'blur(1px) brightness(.75)' : 'drop-shadow(0 ' + Math.round(14 * depth) + 'px ' + Math.round(10 * depth) + 'px rgba(0,0,0,.55))';
+    return '<span class="bean layer" style="position:absolute;left:' + x + '%;top:' + y + '%;width:' + w + 'px;height:' + Math.round(w * 1.3) + 'px;transform:rotate(' + r + 'deg);z-index:' + (depth > 0.5 ? 3 : 1) + ';will-change:transform">' + beanSvg(' style="display:block;filter:' + look + '"') + '</span>';
+  }).join('');
+
+  let motes = '';
+  for (let i = 0; i < 22; i++) {
+    const rnd = (n) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+    const sz = 2 + rnd(1) * 4;
+    motes += '<span style="position:absolute;border-radius:50%;background:#FFE3C2;left:' + (25 + rnd(2) * 55).toFixed(1) + '%;top:' + (rnd(3) * 90).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + sz.toFixed(1) + 'px;--o:' + (0.25 + rnd(4) * 0.55).toFixed(2) + ';--mx:' + ((rnd(5) - 0.5) * 80).toFixed(0) + 'px;--my:' + (-20 - rnd(6) * 80).toFixed(0) + 'px;will-change:transform,opacity;animation:mote ' + (7 + rnd(7) * 8).toFixed(1) + 's ease-in-out ' + (-rnd(8) * 12).toFixed(1) + 's infinite"></span>';
+  }
+  $('motes').innerHTML = motes;
+
+  const origins = ['אתיופיה', 'קולומביה', 'ברזיל', 'קניה', 'גואטמלה', 'רואנדה'];
+  const tags = ['קלוי טרי', 'נשלח השבוע', 'טחינה לפי בקשה', 'חוות קטנות'];
+  const mItem = (gap) => (m) => '<span style="display:flex;gap:' + gap + 'px;align-items:center">' + m + '<span>✦</span></span>';
+  $('marquee').innerHTML = origins.concat(origins, origins, origins).map(mItem(40)).join('');
+  $('marquee2').innerHTML = tags.concat(tags, tags, tags, tags).map(mItem(36)).join('');
+
+  $('stages').innerHTML = RST.map((r, i) =>
+    '<div class="stg" data-i="' + i + '" style="display:flex;gap:14px;align-items:flex-start"><span style="width:14px;height:14px;flex:none;margin-top:6px;border-radius:50%;background:' + RC[i] + ';box-shadow:0 0 0 4px rgba(255,255,255,.04)"></span><span><span style="display:block;font-weight:800;font-size:19px">' + r.t + '</span><span style="display:block;color:#D9C6AE;font-size:15px;line-height:1.5">' + r.d + '</span></span></div>').join('');
+
+  // ---------- חלקים משתנים ----------
+  function renderPills() {
+    $('filters').innerHTML = FILTERS.map((f) => '<button class="btn pill' + (S.filter === f ? ' on' : '') + '" data-act="filter" data-v="' + f + '">' + f + '</button>').join('');
+    const g = GRINDS.map((x) => '<button class="btn pill' + (S.grind === x ? ' on' : '') + '" data-act="grind" data-v="' + x + '">' + x + '</button>').join('');
+    $('grinds').innerHTML = g;
+    const qg = $('qv-grinds'); if (qg) qg.innerHTML = g;
+  }
+
+  function card(p, i) {
+    const dur = (5 + i * 0.45) + 's', del = (-i * 0.8) + 's';
+    const dots = [1, 2, 3, 4, 5].map((n) => '<span style="width:10px;height:10px;border-radius:50%;background:' + (n <= p.roast ? 'var(--a)' : '#4A3A2E') + '"></span>').join('');
+    return '<article class="card">' +
+      '<span class="gl" style="position:absolute;inset:0;border-radius:28px;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,236,210,.16),transparent 55%)"></span>' +
+      '<div style="height:236px;border-radius:20px;background:radial-gradient(circle at 50% 35%,' + p.bag + '55,' + p.bag + '18 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transform:translateZ(30px)">' +
+      '<button data-act="view" data-v="' + p.id + '" aria-label="מבט מקרוב על ' + p.name + '" style="position:absolute;inset:0;z-index:2;border:0;background:transparent;cursor:zoom-in"></button>' +
+      '<span class="qvh" style="position:absolute;top:12px;right:12px;z-index:1;background:rgba(22,16,12,.75);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700">מבט מקרוב</span>' +
+      '<span style="position:absolute;width:24px;height:32px;top:' + (18 + (i * 23) % 50) + 'px;' + (i % 2 ? 'left' : 'right') + ':24px;--r:' + (i * 40) + 'deg;animation:fl ' + (4 + i * 0.3) + 's ease-in-out infinite;filter:blur(.6px) drop-shadow(0 8px 6px rgba(0,0,0,.4))">' + beanSvg() + '</span>' +
+      '<span style="position:absolute;bottom:22px;left:50%;width:112px;height:16px;margin-left:-56px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(7px);animation:sh ' + dur + ' ease-in-out ' + del + ' infinite"></span>' +
+      '<div style="position:relative;width:124px;height:166px;padding:12px;border-radius:12px 12px 26px 26px;background:' + p.bag + ';display:flex;flex-direction:column;justify-content:flex-end;--r:' + (i % 2 ? -4 : 4) + 'deg;animation:fl ' + dur + ' ease-in-out ' + del + ' infinite">' +
+      '<span style="position:absolute;top:0;left:0;right:0;height:18px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,transparent 3px 7px)"></span>' +
+      '<span style="position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.32),transparent 22%,rgba(255,255,255,.12) 52%,transparent 68%,rgba(0,0,0,.28));pointer-events:none"></span>' +
+      '<span style="position:absolute;top:30px;left:50%;width:12px;height:12px;margin-left:-8px;border-radius:50%;border:2px solid rgba(0,0,0,.3)"></span>' +
+      '<div style="position:relative;background:var(--tx);color:var(--bg);border-radius:8px;padding:8px 6px;text-align:center"><div class="suez" style="font-size:14px;line-height:1.1">' + p.name + '</div><div style="font-size:11px;margin-top:3px">' + p.origin + ' · 250 גרם</div></div>' +
+      '</div></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px"><h3 class="suez" style="font-size:26px;margin:0">' + p.name + '</h3><span style="font-size:13px;color:#E5D3BC;border:1px solid #4A3A2E;border-radius:999px;padding:3px 10px;white-space:nowrap">' + p.origin + '</span></div>' +
+      '<p style="margin:0;padding:0 4px;color:#D9C6AE;font-size:15px">' + p.notes + '</p>' +
+      '<div style="display:flex;align-items:center;gap:6px;padding:0 4px;font-size:13px;color:var(--mu)">רמת קלייה<span style="display:flex;gap:5px;margin-inline-start:6px">' + dots + '</span></div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:6px 4px 2px"><span class="suez" style="font-size:28px">₪' + p.price + '</span>' +
+      '<button class="btn" data-act="add" data-v="' + p.id + '" style="min-height:46px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;font:800 15px Heebo,sans-serif;background:var(--a);color:var(--bg)">להוסיף לסל</button></div>' +
+      '</article>';
+  }
+  function renderGrid() {
+    $('grid').innerHTML = P.filter((p) => S.filter === 'הכל' || p.origin === S.filter).map(card).join('');
+  }
+
+  function renderSteps() {
+    $('steps').innerHTML = STEPS.map((s, i) =>
+      '<button class="step' + (S.step === i ? ' on' : '') + '" data-act="step" data-v="' + i + '">' +
+      '<span style="display:flex;align-items:center;gap:16px"><span class="num">' + (i + 1) + '</span><span style="font-size:22px;font-weight:800">' + s.t + '</span></span>' +
+      '<span class="body">' + s.d + '</span>' +
+      '<span style="display:block;height:3px;background:#3E3027;border-radius:3px;overflow:hidden;margin-top:14px"><span class="bar"></span></span></button>').join('');
+  }
+  function renderFreqs() {
+    $('freqs').innerHTML = FREQS.map((q) => '<button class="freq' + (S.freq === q ? ' on' : '') + '" data-act="freq" data-v="' + q + '">' + q + '</button>').join('');
+  }
+
+  function cartLines() {
+    return Object.keys(S.cart).map((key) => {
+      const [id, grind, size] = key.split('|');
+      const p = P.find((x) => x.id === id), qty = S.cart[key], unit = priceOf(p, size);
+      return { key, p, grind, size, qty, sum: unit * qty };
+    });
+  }
+  function renderCart() {
+    const lines = cartLines();
+    const total = lines.reduce((a, l) => a + l.sum, 0), count = lines.reduce((a, l) => a + l.qty, 0);
+    $('cart-count').textContent = count;
+    $('cart-total').textContent = '₪' + total;
+    $('ship-msg').textContent = total >= SHIP ? 'המשלוח עליכם? לא. הוא עלינו.' : 'עוד ₪' + (SHIP - total) + ' ומשלוח חינם';
+    $('ship-bar').style.width = Math.min(100, (total / SHIP) * 100) + '%';
+    $('cart-lines').innerHTML = lines.length ? lines.map((l) =>
+      '<div style="display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--ln);padding-bottom:16px">' +
+      '<span style="width:44px;height:56px;flex:none;border-radius:8px 8px 14px 14px;background:' + l.p.bag + '"></span>' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:17px">' + l.p.name + '</div><div style="font-size:13px;color:var(--mu)">' + l.size + ' · טחינה: ' + l.grind + '</div></div>' +
+      '<div style="display:flex;align-items:center;gap:6px"><button class="round" data-act="dec" data-v="' + esc(l.key) + '" aria-label="להפחית">−</button><span style="min-width:20px;text-align:center;font-weight:700">' + l.qty + '</span><button class="round" data-act="inc" data-v="' + esc(l.key) + '" aria-label="להוסיף">+</button></div>' +
+      '<span style="min-width:56px;text-align:left;font-weight:700">₪' + l.sum + '</span></div>').join('')
+      : '<p style="color:var(--mu);margin:0">הסל ריק. הפולים מחכים בחנות.</p>';
+  }
+
+  // ---------- מבט מקרוב ----------
+  const bag3 = { rot: -28, v: 6 };
+  let drag = null;
+  function renderQV() {
+    const q = P.find((x) => x.id === S.qv);
+    if (!q) return;
+    const prof = PROF[q.id];
+    const pts = (k) => AXES.map((_, i) => rpt(k, i).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const axes = AXES.map((_, i) => 'M130 130L' + rpt(1, i).map((n) => n.toFixed(1)).join(' ')).join('');
+    const poly = prof.map((v, i) => rpt(v / 5, i).map((n) => n.toFixed(1)).join(',')).join(' ');
+    const dots = prof.map((v, i) => { const [x, y] = rpt(v / 5, i); return 'M' + (x - 5).toFixed(1) + ' ' + y.toFixed(1) + 'a5 5 0 1 0 10 0a5 5 0 1 0-10 0'; }).join('');
+    const labels = AXES.map((t, i) => { const [x, y] = rpt(1.2, i); return '<span style="position:absolute;left:' + (x / 2.6).toFixed(1) + '%;top:' + (y / 2.6).toFixed(1) + '%;transform:translate(-50%,-50%);font-size:13px;font-weight:700;color:#E5D3BC;white-space:nowrap">' + t + '</span>'; }).join('');
+    const dark = mixHex(q.bag, '#000000', 0.3), side = mixHex(q.bag, '#000000', 0.18);
+    $('qv-box').setAttribute('aria-label', q.name);
+    $('qv-box').innerHTML =
+      '<div id="qv-stage" style="flex:1 1 380px;min-height:480px;position:relative;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;touch-action:none;user-select:none;border-radius:36px;background:radial-gradient(circle at 50% 42%,' + q.bag + '66,' + q.bag + '00 68%)">' +
+      '<div style="position:absolute;bottom:56px;left:50%;width:220px;height:30px;margin-left:-110px;border-radius:50%;background:rgba(0,0,0,.65);filter:blur(12px)"></div>' +
+      '<div id="bag3d" style="position:relative;width:200px;height:280px;transform-style:preserve-3d;will-change:transform">' +
+      '<div style="position:absolute;inset:0;padding:18px;border-radius:14px 14px 26px 26px;background:' + q.bag + ';transform:translateZ(35px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end">' +
+      '<span style="position:absolute;top:0;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,transparent 3px 8px)"></span>' +
+      '<span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 25%,rgba(255,255,255,.14) 55%,transparent 72%,rgba(0,0,0,.25));pointer-events:none"></span>' +
+      '<span style="position:absolute;top:40px;left:50%;width:16px;height:16px;margin-left:-10px;border-radius:50%;border:2px solid rgba(0,0,0,.3)"></span>' +
+      '<div style="position:relative;background:var(--tx);color:var(--bg);border-radius:10px;padding:14px 10px;text-align:center"><div style="font-size:11px;font-weight:800;letter-spacing:2px">גרגר · בית קלייה</div><div class="suez" style="font-size:24px;line-height:1.1;margin-top:4px">' + q.name + '</div><div style="font-size:12px;margin-top:4px">' + q.origin + ' · <span id="qv-bagsize">' + S.qvSize + '</span></div></div></div>' +
+      '<div style="position:absolute;inset:0;padding:28px;border-radius:14px 14px 26px 26px;background:' + dark + ';transform:rotateY(180deg) translateZ(35px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--tx)"><span class="suez" style="font-size:30px">גרגר</span><span style="font-size:13px;line-height:1.5">' + q.notes + '</span><span style="font-size:12px;opacity:.8">נקלה אצלנו, במנה קטנה</span></div>' +
+      '<div style="position:absolute;top:0;left:65px;width:70px;height:280px;border-radius:10px 10px 18px 18px;background:' + side + ';transform:rotateY(90deg) translateZ(100px)"></div>' +
+      '<div style="position:absolute;top:0;left:65px;width:70px;height:280px;border-radius:10px 10px 18px 18px;background:' + side + ';transform:rotateY(-90deg) translateZ(100px)"></div>' +
+      '<div style="position:absolute;top:-35px;left:0;width:200px;height:70px;background:' + dark + ';transform:rotateX(90deg)"></div>' +
+      '<div style="position:absolute;top:245px;left:0;width:200px;height:70px;background:' + dark + ';transform:rotateX(-90deg)"></div>' +
+      '</div><span style="position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mu);font-size:13px">גררו כדי לסובב</span></div>' +
+      '<div style="flex:1 1 400px;min-width:0;padding:36px;display:flex;flex-direction:column;gap:18px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#E5D3BC;border:1px solid #4A3A2E;border-radius:999px;padding:4px 12px">' + q.origin + '</span><button data-act="qv-close" aria-label="סגירה" class="round"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
+      '<h2 class="suez" style="font-size:46px;margin:0;line-height:1">' + q.name + '</h2>' +
+      '<p style="margin:0;color:#D9C6AE;font-size:17px">' + q.notes + '</p>' +
+      '<div style="position:relative;width:260px;height:260px;align-self:center"><svg viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="פרופיל טעמים">' +
+      '<polygon points="' + pts(1) + '" fill="#251B15" stroke="#3E3027"/><polygon points="' + pts(2 / 3) + '" fill="none" stroke="#3E3027"/><polygon points="' + pts(1 / 3) + '" fill="none" stroke="#3E3027"/>' +
+      '<path d="' + axes + '" stroke="#3E3027"/>' +
+      '<polygon points="' + poly + '" fill="' + q.bag + '55" stroke="#F0913A" stroke-width="2.5" stroke-linejoin="round" style="transform-origin:130px 130px;animation:rad .9s cubic-bezier(.2,.8,.2,1) .2s both"/>' +
+      '<path d="' + dots + '" fill="#F0913A" style="transform-origin:130px 130px;animation:rad .9s cubic-bezier(.2,.8,.2,1) .2s both"/></svg>' + labels + '</div>' +
+      '<div id="qv-sizes" role="group" aria-label="גודל" style="display:flex;gap:8px;flex-wrap:wrap"></div>' +
+      '<div id="qv-grinds" role="group" aria-label="טחינה" style="display:flex;gap:8px;flex-wrap:wrap"></div>' +
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px"><div style="display:flex;align-items:center;gap:6px;border:1px solid #4A3A2E;border-radius:999px;padding:4px"><button class="round" style="border:0" data-act="qv-dec" aria-label="להפחית">−</button><span id="qv-qty" style="min-width:20px;text-align:center;font-weight:800">1</span><button class="round" style="border:0" data-act="qv-inc" aria-label="להוסיף">+</button></div>' +
+      '<button class="btn" data-act="qv-add" style="flex:1;min-height:56px;border-radius:999px;border:0;background:var(--a);color:var(--bg);font:800 18px Heebo,sans-serif;cursor:pointer">להוסיף לסל · <span id="qv-price"></span></button></div></div>';
+    $('qv-stage').addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; });
+    renderPills();
+    renderQVParts();
+  }
+  function renderQVParts() {
+    const q = P.find((x) => x.id === S.qv);
+    if (!q) return;
+    $('qv-sizes').innerHTML = SIZES.map(([l]) => '<button class="btn pill' + (S.qvSize === l ? ' on' : '') + '" data-act="qv-size" data-v="' + l + '">' + l + ' · ₪' + priceOf(q, l) + '</button>').join('');
+    $('qv-qty').textContent = S.qvQty;
+    $('qv-price').textContent = '₪' + priceOf(q, S.qvSize) * S.qvQty;
+    $('qv-bagsize').textContent = S.qvSize;
+  }
+  function openQV(id) { S.qv = id; S.qvSize = '250 גרם'; S.qvQty = 1; bag3.rot = -28; bag3.v = 6; $('qv').hidden = false; replay($('qv-box'), 'zoom .6s cubic-bezier(.2,.8,.2,1)'); renderQV(); }
+  function closeQV() { S.qv = null; $('qv').hidden = true; $('qv-box').innerHTML = ''; }
+
+  // ---------- הוספה לסל ----------
+  let toastT, flashT;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:40;background:var(--tx);color:var(--bg);padding:14px 24px;border-radius:999px;font-weight:700;box-shadow:0 20px 40px -12px rgba(0,0,0,.7);animation:up .5s cubic-bezier(.2,.8,.2,1)';
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { t.style.cssText = 'display:none'; }, 2400);
+  }
+  function fly(fromEl) {
+    const cb = $('cart-btn');
+    if (!fromEl || reduce) return;
+    const b = fromEl.getBoundingClientRect(), c = cb.getBoundingClientRect();
+    const x0 = b.left + b.width / 2, y0 = b.top + b.height / 2;
+    const o = document.createElement('span');
+    o.setAttribute('aria-hidden', 'true');
+    o.style.cssText = 'position:fixed;z-index:90;pointer-events:none;left:' + (x0 - 13) + 'px;top:' + (y0 - 17) + 'px;--dx:' + (c.left + c.width / 2 - x0) + 'px;animation:fx .85s cubic-bezier(.3,0,.7,1) forwards';
+    o.innerHTML = '<span style="display:block;width:26px;height:34px;--dy:' + (c.top + c.height / 2 - y0) + 'px;animation:fy .85s cubic-bezier(.4,-0.2,.9,.5) forwards;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))">' + beanSvg() + '</span>';
+    $('flies').appendChild(o);
+    setTimeout(() => { o.remove(); replay(cb, 'wig .6s'); replay($('cart-count'), 'pop .5s'); }, 860);
+  }
+  function add(p, fromEl, size, qty) {
+    size = size || '250 גרם'; qty = qty || 1;
+    const key = p.id + '|' + S.grind + '|' + size;
+    S.cart[key] = (S.cart[key] || 0) + qty;
+    renderCart();
+    fly(fromEl);
+    toast('נוסף לסל: ' + p.name + ' · ' + size + ' · ' + S.grind);
+    const btn = document.querySelector('#grid [data-act="add"][data-v="' + p.id + '"]');
+    if (btn) {
+      btn.textContent = 'נוסף ✓'; btn.style.background = 'var(--tx)';
+      clearTimeout(flashT);
+      flashT = setTimeout(() => { btn.textContent = 'להוסיף לסל'; btn.style.background = 'var(--a)'; }, 1300);
+    }
+  }
+
+  // ---------- לחיצות ----------
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const v = el.dataset.v;
+    switch (el.dataset.act) {
+      case 'filter': S.filter = v; renderPills(); renderGrid(); break;
+      case 'grind': S.grind = v; renderPills(); break;
+      case 'add': add(P.find((x) => x.id === v), el); break;
+      case 'view': openQV(v); break;
+      case 'open-cart': $('cart').hidden = false; replay($('cart').querySelector('aside'), 'in .55s cubic-bezier(.2,.8,.2,1)'); break;
+      case 'close-cart': $('cart').hidden = true; break;
+      case 'inc': S.cart[v] = (S.cart[v] || 0) + 1; renderCart(); break;
+      case 'dec': S.cart[v] = (S.cart[v] || 0) - 1; if (S.cart[v] <= 0) delete S.cart[v]; renderCart(); break;
+      case 'step': S.step = Number(v); setStep(); restartSteps(); break;
+      case 'freq': S.freq = v; renderFreqs(); break;
+      case 'qv-close': closeQV(); break;
+      case 'qv-size': S.qvSize = v; renderQVParts(); break;
+      case 'qv-inc': S.qvQty += 1; renderQVParts(); break;
+      case 'qv-dec': S.qvQty = Math.max(1, S.qvQty - 1); renderQVParts(); break;
+      case 'qv-add': { const q = P.find((x) => x.id === S.qv); add(q, el, S.qvSize, S.qvQty); closeQV(); break; }
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('qv').hidden) closeQV(); else if (!$('cart').hidden) $('cart').hidden = true;
+  });
+  $('sub-form').addEventListener('submit', (e) => { e.preventDefault(); $('sub-form').hidden = true; $('sub-done').hidden = false; });
+
+  // הטיה תלת־ממדית של כרטיסים (עדכון אחד לכל פריים)
+  let tiltEl = null, tiltEv = null, tiltQueued = false;
+  $('grid').addEventListener('mousemove', (e) => {
+    const el = e.target.closest('.card'); if (!el) return;
+    tiltEl = el; tiltEv = { x: e.clientX, y: e.clientY };
+    if (tiltQueued) return;
+    tiltQueued = true;
+    requestAnimationFrame(() => {
+      tiltQueued = false;
+      if (!tiltEl) return;
+      const r = tiltEl.getBoundingClientRect(), x = (tiltEv.x - r.left) / r.width - 0.5, y = (tiltEv.y - r.top) / r.height - 0.5;
+      tiltEl.classList.add('tilt');
+      tiltEl.style.transform = 'translate3d(0,-10px,0) rotateX(' + (-y * 12).toFixed(2) + 'deg) rotateY(' + (x * 14).toFixed(2) + 'deg)';
+      tiltEl.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%'); tiltEl.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    });
+  });
+  $('grid').addEventListener('mouseout', (e) => {
+    const el = e.target.closest('.card');
+    if (el && !el.contains(e.relatedTarget)) { el.classList.remove('tilt'); el.style.transform = ''; if (tiltEl === el) tiltEl = null; }
+  });
+
+  // שלבים מתחלפים
+  let stepIv;
+  function setStep() { const b = $('steps').children; for (let i = 0; i < b.length; i++) b[i].classList.toggle('on', i === S.step); }
+  function restartSteps() { clearInterval(stepIv); stepIv = setInterval(() => { if (!document.hidden) { S.step = (S.step + 1) % 3; setStep(); } }, 3600); }
+
+  // גרירת פס הקלייה
+  let scrubP = 0, scrubUntil = 0, scrubEnd = 0;
+  $('roast-range').addEventListener('input', (e) => {
+    const now = performance.now();
+    scrubP = Number(e.target.value) / 100; scrubUntil = now + 4000; scrubEnd = now + 4000 - Math.sqrt(scrubP / 2) * 0.78 * 14000 * (scrubP < 0.5 ? 1 : 0) - (scrubP >= 0.5 ? (1 - Math.sqrt((1 - scrubP) / 2)) * 0.78 * 14000 : 0);
+  });
+
+  // הופעה בגלילה
+  if ('IntersectionObserver' in window && !reduce) {
+    $('root').classList.add('rv');
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  }
+
+  // ---------- עצירת אנימציות מחוץ למסך ----------
+  const visible = { top: true, roast: false };
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver((es) => es.forEach((en) => {
+      en.target.classList.toggle('off', !en.isIntersecting);
+      if (en.target.id === 'top') visible.top = en.isIntersecting;
+      if (en.target.id === 'roast') visible.roast = en.isIntersecting;
+      en.target.querySelectorAll('svg.smil').forEach((sv) => { try { en.isIntersecting ? sv.unpauseAnimations() : sv.pauseAnimations(); } catch (_) {} });
+    }), { rootMargin: '150px 0px' });
+    document.querySelectorAll('[data-sec]').forEach((el) => so.observe(el));
+  } else { visible.roast = true; }
+
+  // גרעיניות: אריח רעש קטן שנוצר פעם אחת
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'), img = x.createImageData(128, 128);
+    for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    x.putImageData(img, 0, 0);
+    $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  } catch (_) {}
+
+  // ---------- לולאת אנימציה ----------
+  const m = { x: -9999, y: -9999 };
+  let hot = false;
+  window.addEventListener('pointermove', (e) => {
+    m.x = e.clientX; m.y = e.clientY;
+    hot = !!(e.target.closest && e.target.closest('a,button,input'));
+    if (drag) { const dx = e.clientX - drag.x; drag.x = e.clientX; bag3.rot += dx * 0.6; bag3.v = dx * 0.6; }
+  }, { passive: true });
+  window.addEventListener('pointerup', () => { drag = null; });
+
+  const phys = BEANS.map((b, i) => ({ dx: 0, dy: 0, vx: 0, vy: 0, rot: b[3], vr: 0, ph: i * 1.7 }));
+  const cup = { rx: 0, ry: 0 }, cur = { x: -200, y: -200 };
+  const mag = new WeakMap();
+  let sk = 0, lastY = window.scrollY, cs = 1, lastTemp = -1, lastSt = -1, lastHot = null, lastSk = 0;
+  const fine = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  const stage = $('hero-stage'), beanEls = stage.querySelectorAll('.bean'), cupEl = $('cup');
+  const rbean = $('rbean'), heat = $('heat'), temp = $('temp'), range = $('roast-range'), stEls = $('stages').children, rsmoke = $('rsmoke');
+  const skewEl = $('skew'), cursor = $('cursor'), magEls = document.querySelectorAll('[data-mag]');
+  const ROAST_MS = 14000;
+
+  function roastAt(q, t, fade) {
+    const seg = Math.min(3.999, q * 4), k = Math.floor(seg);
+    rbean.style.setProperty('--bean', mixHex(RC[k], RC[k + 1], seg - k));
+    rbean.style.setProperty('--crack', q < 0.46 ? 120 : Math.max(0, 120 - (q - 0.46) * 700).toFixed(1));
+    rbean.style.setProperty('--oil', (Math.max(0, (q - 0.82) * 3) * 0.35).toFixed(3));
+    const shake = q > 0.46 && q < 0.6 ? Math.sin(t / 30) * 2.5 : 0;
+    rbean.style.transform = 'rotate(' + (q * 170 - 20 + shake).toFixed(2) + 'deg) scale(' + (0.9 + q * 0.18 + (q > 0.46 ? 0.04 : 0)).toFixed(3) + ')';
+    rbean.style.opacity = fade.toFixed(3);
+    rsmoke.style.opacity = (Math.max(0, Math.min(1, (q - 0.55) * 2.4)) * fade).toFixed(3);
+    heat.style.opacity = (Math.min(1, q * 1.5) * (0.65 + Math.sin(t / 300) * 0.12) * fade).toFixed(3);
+    const tv = Math.round(20 + q * 210);
+    if (tv !== lastTemp) { temp.textContent = tv + '°'; lastTemp = tv; }
+    let st = 0; RST.forEach((x, i) => { if (q >= x.at) st = i; });
+    if (st !== lastSt) { for (let i = 0; i < stEls.length; i++) stEls[i].classList.toggle('on', i === st); lastSt = st; }
+  }
+
+  function loop(t) {
+    requestAnimationFrame(loop);
+
+    // פתיחה: פולים, כוס וכפתורים מגנטיים
+    if (visible.top) {
+      const R = stage.getBoundingClientRect();
+      const mx = m.x - R.left, my = m.y - R.top;
+      const sy = Math.min(0, R.top - 90);
+      for (let i = 0; i < beanEls.length; i++) {
+        const b = BEANS[i], s = phys[i], depth = b[4];
+        const hx = b[0] / 100 * R.width + b[2] / 2, hy = b[1] / 100 * R.height + b[2] * 0.65;
+        const driftX = Math.sin(t / 1700 + s.ph) * 10 * depth, driftY = Math.cos(t / 2100 + s.ph) * 14 * depth;
+        let ax = (driftX - s.dx) * 0.012, ay = (driftY - s.dy) * 0.012;
+        if (fine) {
+          const px = hx + s.dx - mx, py = hy + s.dy - my, d = Math.hypot(px, py);
+          if (d < 170 && d > 0.1) { const f = (1 - d / 170) * (1.4 + depth * 1.6); ax += (px / d) * f; ay += (py / d) * f; s.vr += (px > 0 ? 1 : -1) * f * 0.6; }
+        }
+        s.vx = (s.vx + ax) * 0.92; s.vy = (s.vy + ay) * 0.92; s.dx += s.vx; s.dy += s.vy;
+        s.vr = s.vr * 0.94 + Math.sin(t / 2600 + s.ph) * 0.02; s.rot += s.vr;
+        beanEls[i].style.transform = 'translate3d(' + s.dx.toFixed(1) + 'px,' + (s.dy + sy * depth * 0.45).toFixed(1) + 'px,0) rotate(' + s.rot.toFixed(1) + 'deg)';
+      }
+      const inside = fine && mx > -80 && my > -80 && mx < R.width + 80 && my < R.height + 80;
+      const tx = inside ? ((my / R.height) - 0.5) * -22 : 0, ty = inside ? ((mx / R.width) - 0.5) * 22 : 0;
+      cup.rx += (tx - cup.rx) * 0.07; cup.ry += (ty - cup.ry) * 0.07;
+      cupEl.style.transform = 'perspective(1000px) translate3d(0,' + (Math.sin(t / 1200) * 8 + sy * 0.12).toFixed(1) + 'px,0) rotateX(' + cup.rx.toFixed(2) + 'deg) rotateY(' + cup.ry.toFixed(2) + 'deg) rotate(' + (Math.sin(t / 4000) * 3).toFixed(2) + 'deg)';
+
+      if (fine) magEls.forEach((el) => {
+        const o = mag.get(el) || { x: 0, y: 0 };
+        const r = el.getBoundingClientRect();
+        const dx = m.x - (r.left + r.width / 2 - o.x), dy = m.y - (r.top + r.height / 2 - o.y);
+        const near = Math.hypot(dx, dy) < Math.max(r.width, 120);
+        const nx = o.x + ((near ? dx * 0.3 : 0) - o.x) * 0.14, ny = o.y + ((near ? dy * 0.4 : 0) - o.y) * 0.14;
+        if (Math.abs(nx - o.x) + Math.abs(ny - o.y) < 0.02 && !near) return;
+        o.x = nx; o.y = ny; mag.set(el, o);
+        el.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px,0)';
+      });
+    }
+
+    // קלייה: לולאה חלקה, או לפי גרירת הפס
+    if (visible.roast) {
+      if (t < scrubUntil) { roastAt(scrubP, t, 1); }
+      else {
+        const ph = (((t - scrubEnd) % ROAST_MS) + ROAST_MS) % ROAST_MS / ROAST_MS;
+        let q, fade = 1;
+        if (ph < 0.78) q = ph / 0.78;
+        else if (ph < 0.9) q = 1;
+        else if (ph < 0.95) { q = 1; fade = 1 - (ph - 0.9) / 0.05; }
+        else { q = 0; fade = (ph - 0.95) / 0.05; }
+        // ריכוך תחילת וסוף התנועה
+        q = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        roastAt(q, t, fade);
+        range.value = (q * 100).toFixed(1);
+      }
+    }
+
+    // שקית תלת־ממדית
+    if (S.qv) {
+      const bag = $('bag3d');
+      if (bag) {
+        if (!drag) { bag3.v = bag3.v * 0.95 + 0.4 * 0.05; bag3.rot += bag3.v; }
+        bag.style.transform = 'translate3d(0,' + (Math.sin(t / 900) * 10).toFixed(1) + 'px,0) rotateX(' + (Math.sin(t / 1600) * 7 - 6).toFixed(2) + 'deg) rotateY(' + bag3.rot.toFixed(2) + 'deg)';
+      }
+    }
+
+    // פסים שמתעקמים לפי מהירות הגלילה
+    const y = window.scrollY, v = y - lastY; lastY = y;
+    sk += (Math.max(-14, Math.min(14, v * 0.45)) - sk) * 0.1;
+    if (Math.abs(sk) < 0.02) sk = 0;
+    if (sk !== lastSk) { skewEl.style.transform = sk ? 'skewY(' + (sk * 0.25).toFixed(2) + 'deg) skewX(' + sk.toFixed(2) + 'deg)' : ''; lastSk = sk; }
+
+    // סמן
+    if (fine && m.x > -9000) {
+      cur.x += (m.x - cur.x) * 0.2; cur.y += (m.y - cur.y) * 0.2;
+      cs += ((hot ? 1.9 : 1) - cs) * 0.15;
+      cursor.style.transform = 'translate3d(' + cur.x.toFixed(1) + 'px,' + cur.y.toFixed(1) + 'px,0) scale(' + cs.toFixed(3) + ')';
+      if (hot !== lastHot) { cursor.style.backgroundColor = hot ? 'rgba(240,145,58,.35)' : 'transparent'; lastHot = hot; }
+    }
+  }
+
+  // ---------- הפעלה ----------
+  renderPills(); renderGrid(); renderSteps(); setStep(); renderFreqs(); renderCart();
+  restartSteps();
+  setTimeout(() => { const l = $('loader'); if (l) l.remove(); }, reduce ? 0 : 2900);
+  if (!reduce) requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
